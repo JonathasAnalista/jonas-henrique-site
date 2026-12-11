@@ -99,20 +99,22 @@ Confira antes do `git add` que o `.env` **não** entrou (o `.gitignore` já cuid
 
 ## Como publicar (sugestão gratuita)
 
-### Backend no Render ou Railway
+### Backend no Render, Railway ou Vercel
 
-1. Crie um serviço web apontando para a pasta `backend/` do repositório.
-2. Comando de instalação: `npm install` · Comando para iniciar: `npm start`
-3. Configure as variáveis de ambiente:
-   - `ADMIN_USER`, `ADMIN_PASSWORD` (senha forte!), `JWT_SECRET` (segredo longo)
-   - `CORS_ORIGIN` = endereço do frontend publicado (ex.: `https://jonas-henrique.vercel.app`)
-   - `PORT` geralmente é definida automaticamente pela plataforma.
-4. Anote a URL pública do backend (ex.: `https://jonas-backend.onrender.com`).
+Em um serviço Node tradicional, crie um serviço web apontando para a pasta `backend/` do repositório. Use `npm install` para instalação e `npm start` para iniciar. O arquivo JSON local só é persistente se a plataforma tiver um disco persistente montado; configure `DB_PATH` para um caminho dentro desse disco.
 
-> Atenção: em planos gratuitos, o disco costuma ser temporário — o arquivo
-> `data/db.json` pode voltar ao estado inicial quando o serviço reinicia.
-> Para uso definitivo, ative um disco persistente na plataforma (se houver)
-> ou migre o banco para um serviço como Supabase/Neon no futuro.
+Na Vercel, o backend precisa de um armazenamento externo porque o disco da função não serve para guardar alterações. Uma opção é criar um banco PostgreSQL no Neon e definir `DATABASE_URL` nas variáveis de ambiente do backend. Use a connection string pooled do Neon com SSL habilitado e publique uma nova implantação depois de adicionar a variável.
+
+Configure também as variáveis de ambiente do backend:
+
+- `ADMIN_USER`, `ADMIN_PASSWORD` (senha forte!) e `JWT_SECRET` (segredo longo).
+- `CORS_ORIGIN` com o endereço do frontend publicado.
+- `PORT`, geralmente definida automaticamente pela plataforma.
+- `DATABASE_URL` com a connection string do PostgreSQL quando usar Neon ou outro provedor compatível.
+
+Anote a URL pública do backend e use-a como `VITE_API_URL` no frontend.
+
+O backend continua usando `backend/data/db.json` no desenvolvimento local quando `DATABASE_URL` não está configurada. Ao conectar um PostgreSQL pela primeira vez, ele cria a tabela e inicializa o conteúdo a partir dos dados locais disponíveis.
 
 ### Frontend na Vercel ou Netlify
 
