@@ -78,8 +78,16 @@ export default function App() {
     <div className="site">
       <header className="header">
         <a className="brand" href="#inicio">{config.artistName.toUpperCase()}</a>
-        <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu">☰</button>
-        <nav className={menuOpen ? 'nav open' : 'nav'}>
+        <button
+          className="menu-button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={menuOpen}
+          aria-controls="site-navigation"
+        >
+          {menuOpen ? '×' : '☰'}
+        </button>
+        <nav id="site-navigation" className={menuOpen ? 'nav open' : 'nav'}>
           {navItems.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
           ))}
@@ -114,7 +122,7 @@ export default function App() {
 
         <section className="section" id="videos">
           <p className="eyebrow">Vídeos</p>
-          <h2>Veja o show</h2>
+          <h2>Veja os vídeos</h2>
           <div className="video-grid">
             {videos.map((video) => (
               <article className="video-card" key={video.id}>
