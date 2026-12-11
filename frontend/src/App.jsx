@@ -191,7 +191,7 @@ export default function App() {
 
         <section className="section section-alt" id="propostas">
           <p className="eyebrow">Propostas de shows</p>
-          <h2>Dois formatos para o seu evento</h2>
+          <h2>Três formatos para o seu evento</h2>
           <div className="proposal-grid">
             <article className="proposal-card">
               <h3>Voz e violão</h3>
@@ -201,11 +201,19 @@ export default function App() {
                 Pedir proposta
               </a>
             </article>
-            <article className="proposal-card featured">
+            <article className="proposal-card">
               <h3>Show com playback</h3>
               <p>Som mais completo e animado, ideal para festas, aniversários e eventos maiores, para o público dançar.</p>
               <a className="btn btn-whats" target="_blank" rel="noreferrer"
                 href={waLink(config.whatsapp, 'Olá, Jonas! Quero uma proposta de show COM PLAYBACK. Pode me passar mais informações?')}>
+                Pedir proposta
+              </a>
+            </article>
+            <article className="proposal-card">
+              <h3>Show com banda completa</h3>
+              <p>Uma apresentação ao vivo com banda, ideal para festas e eventos que pedem um show ainda mais completo.</p>
+              <a className="btn btn-whats" target="_blank" rel="noreferrer"
+                href={waLink(config.whatsapp, 'Olá, Jonas! Quero uma proposta de show COM BANDA COMPLETA. Pode me passar mais informações?')}>
                 Pedir proposta
               </a>
             </article>
@@ -216,7 +224,7 @@ export default function App() {
           <p className="eyebrow">Sobre</p>
           <h2>{config.artistName}</h2>
           <p className="section-text">
-            Cantor sertanejo de {config.city}, com shows voz e violão e com playback para bares,
+            Cantor sertanejo de {config.city}, com opções de show em voz e violão, com playback ou com banda completa para bares,
             restaurantes, casamentos, festas e aniversários.
           </p>
           <p className="section-text">
@@ -258,6 +266,7 @@ export default function App() {
       <footer className="footer">
         <strong>{config.artistName.toUpperCase()}</strong>
         <p>{config.city} · <a href={config.instagram} target="_blank" rel="noreferrer">Instagram</a> ·{' '}
+          <a href="https://www.tiktok.com/@jonashenriquecantor" target="_blank" rel="noreferrer">TikTok</a> ·{' '}
           <a href={waLink(config.whatsapp, quoteMessage)} target="_blank" rel="noreferrer">WhatsApp</a>
         </p>
       </footer>

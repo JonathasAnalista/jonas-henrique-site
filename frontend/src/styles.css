@@ -90,8 +90,7 @@ h2 { font-size: clamp(2rem, 6vw, 3.4rem); margin: 0.2rem 0 1rem; line-height: 1.
 
 .repertoire-group ul { columns: 2; color: var(--muted); padding-left: 1.2rem; }
 .proposal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.4rem; }
-.proposal-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 1.8rem; }
-.proposal-card.featured { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold), 0 18px 50px rgba(0,0,0,0.45); }
+.proposal-card { background: var(--card); border: 1px solid var(--gold); border-radius: 18px; padding: 1.8rem; box-shadow: 0 0 0 1px var(--gold), 0 18px 50px rgba(0,0,0,0.45); }
 .proposal-card p { color: var(--muted); }
 
 .quote-form, .admin-form { display: grid; gap: 1rem; max-width: 560px; }
